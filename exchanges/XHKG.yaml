@@ -1,0 +1,71 @@
+# Drafted from exchange_calendars by marketbell_data.seed; check against sources.calendar
+# and set verified for each year once checked.
+id: XHKG
+name: Hong Kong Exchange
+short: HKEX
+timezone: Asia/Hong_Kong
+calendar: XHKG
+covered_through: 2027-12-31
+trading_days: [mon, tue, wed, thu, fri]
+sessions:
+  - [regular, "09:30", "12:00"]
+  - [break, "12:00", "13:00"]
+  - [regular, "13:00", "16:00"]
+holidays:
+  2026-01-01: "New Year's Day"
+  2026-02-17: "Exchange holiday"
+  2026-02-18: "Exchange holiday"
+  2026-02-19: "Exchange holiday"
+  2026-04-03: "Good Friday"
+  2026-04-06: "Easter Monday"
+  2026-04-07: "Exchange holiday"
+  2026-05-01: "Labour Day"
+  2026-05-25: "Exchange holiday"
+  2026-06-19: "Exchange holiday"
+  2026-07-01: "Hong Kong Special Region Establishment Day"
+  2026-10-01: "National Day"
+  2026-10-19: "Exchange holiday"
+  2026-12-25: "Christmas"
+  2027-01-01: "New Year's Day"
+  2027-02-08: "Exchange holiday"
+  2027-02-09: "Exchange holiday"
+  2027-03-26: "Good Friday"
+  2027-03-29: "Easter Monday"
+  2027-04-05: "Exchange holiday"
+  2027-05-13: "Exchange holiday"
+  2027-06-09: "Exchange holiday"
+  2027-07-01: "Hong Kong Special Region Establishment Day"
+  2027-09-16: "Exchange holiday"
+  2027-10-01: "National Day"
+  2027-10-08: "Exchange holiday"
+  2027-12-27: "Weekend Christmas"
+special_days:
+  2026-02-16:
+    name: "Lunar New Year's Eve (early close)"
+    sessions:
+      - [regular, "09:30", "12:00"]
+  2026-12-24:
+    name: "Christmas Eve (early close)"
+    sessions:
+      - [regular, "09:30", "12:00"]
+  2026-12-31:
+    name: "New Year's Eve (early close)"
+    sessions:
+      - [regular, "09:30", "12:00"]
+  2027-02-05:
+    name: "Lunar New Year's Eve (early close)"
+    sessions:
+      - [regular, "09:30", "12:00"]
+  2027-12-24:
+    name: "Christmas Eve (early close)"
+    sessions:
+      - [regular, "09:30", "12:00"]
+  2027-12-31:
+    name: "New Year's Eve (early close)"
+    sessions:
+      - [regular, "09:30", "12:00"]
+sources:
+  calendar: https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market
+verified:
+  2026: false
+  2027: false

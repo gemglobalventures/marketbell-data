@@ -1,0 +1,50 @@
+# Drafted from exchange_calendars by marketbell_data.seed; check against sources.calendar
+# and set verified for each year once checked.
+id: XLON
+name: London Stock Exchange
+short: LSE
+timezone: Europe/London
+calendar: XLON
+covered_through: 2027-12-31
+trading_days: [mon, tue, wed, thu, fri]
+sessions:
+  - [regular, "08:00", "16:30"]
+holidays:
+  2026-01-01: "New Year's Day"
+  2026-04-03: "Good Friday"
+  2026-04-06: "Easter Monday"
+  2026-05-04: "Early May Bank Holiday"
+  2026-05-25: "Spring Bank Holiday"
+  2026-08-31: "Summer Bank Holiday"
+  2026-12-25: "Christmas"
+  2026-12-28: "Weekend Boxing Day"
+  2027-01-01: "New Year's Day"
+  2027-03-26: "Good Friday"
+  2027-03-29: "Easter Monday"
+  2027-05-03: "Early May Bank Holiday"
+  2027-05-31: "Spring Bank Holiday"
+  2027-08-30: "Summer Bank Holiday"
+  2027-12-27: "Weekend Christmas"
+  2027-12-28: "Weekend Boxing Day"
+special_days:
+  2026-12-24:
+    name: "Christmas Eve (early close)"
+    sessions:
+      - [regular, "08:00", "12:30"]
+  2026-12-31:
+    name: "New Year's Eve (early close)"
+    sessions:
+      - [regular, "08:00", "12:30"]
+  2027-12-24:
+    name: "Christmas Eve (early close)"
+    sessions:
+      - [regular, "08:00", "12:30"]
+  2027-12-31:
+    name: "New Year's Eve (early close)"
+    sessions:
+      - [regular, "08:00", "12:30"]
+sources:
+  calendar: https://www.londonstockexchange.com/equities-trading/business-days
+verified:
+  2026: false
+  2027: false

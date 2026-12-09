@@ -1,0 +1,56 @@
+# Drafted from exchange_calendars by marketbell_data.seed; check against sources.calendar
+# and set verified for each year once checked.
+id: XTKS
+name: Tokyo Stock Exchange
+short: TSE
+timezone: Asia/Tokyo
+calendar: XTKS
+covered_through: 2027-12-31
+trading_days: [mon, tue, wed, thu, fri]
+sessions:
+  - [regular, "09:00", "11:30"]
+  - [break, "11:30", "12:30"]
+  - [regular, "12:30", "15:30"]
+holidays:
+  2026-01-01: "New Year's Day"
+  2026-01-02: "New Year's Holiday (Jan 2)"
+  2026-01-12: "Coming of Age Day (2000 onwards)"
+  2026-02-11: "National Foundation Day"
+  2026-02-23: "Emperor Naruhito's Birthday"
+  2026-03-20: "Exchange holiday"
+  2026-04-29: "Showa Day"
+  2026-05-04: "Greenery Day"
+  2026-05-05: "Children's Day"
+  2026-05-06: "Constitution Memorial Day"
+  2026-07-20: "Marine Day (2022 onwards)"
+  2026-08-11: "Mountain Day (2022 onwards)"
+  2026-09-21: "Respect for the Aged Day (2003 onwards)"
+  2026-09-22: "Exchange holiday"
+  2026-09-23: "Exchange holiday"
+  2026-10-12: "Health and Sports Day (2022 onwards)"
+  2026-11-03: "Culture Day"
+  2026-11-23: "Labor Thanksgiving Day"
+  2026-12-31: "New Year's Holiday (Dec 31)"
+  2027-01-01: "New Year's Day"
+  2027-01-11: "Coming of Age Day (2000 onwards)"
+  2027-02-11: "National Foundation Day"
+  2027-02-23: "Emperor Naruhito's Birthday"
+  2027-03-22: "Exchange holiday"
+  2027-04-29: "Showa Day"
+  2027-05-03: "Constitution Memorial Day"
+  2027-05-04: "Greenery Day"
+  2027-05-05: "Children's Day"
+  2027-07-19: "Marine Day (2022 onwards)"
+  2027-08-11: "Mountain Day (2022 onwards)"
+  2027-09-20: "Respect for the Aged Day (2003 onwards)"
+  2027-09-23: "Exchange holiday"
+  2027-10-11: "Health and Sports Day (2022 onwards)"
+  2027-11-03: "Culture Day"
+  2027-11-23: "Labor Thanksgiving Day"
+  2027-12-31: "New Year's Holiday (Dec 31)"
+special_days:
+sources:
+  calendar: https://www.jpx.co.jp/english/corporate/about-jpx/calendar/
+verified:
+  2026: false
+  2027: false
