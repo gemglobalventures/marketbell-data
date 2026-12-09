@@ -21,7 +21,12 @@ from marketbell_data.exchanges import load_all  # noqa: E402
 EXCHANGES = Path(__file__).resolve().parent.parent / "exchanges"
 
 # (exchange id, date): reason the library is wrong for that day.
-LIBRARY_WRONG: dict[tuple[str, str], str] = {}
+_SGX_HALF_DAY = "SGX trades 09:00-12:00 on this eve; the library has a full day"
+LIBRARY_WRONG: dict[tuple[str, str], str] = {
+    ("XSES", "2026-02-16"): _SGX_HALF_DAY,
+    ("XSES", "2026-12-24"): _SGX_HALF_DAY,
+    ("XSES", "2026-12-31"): _SGX_HALF_DAY,
+}
 
 
 def ours(ex, start, end) -> dict[dt.date, list[tuple[int, int, str]]]:

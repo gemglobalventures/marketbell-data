@@ -1,27 +1,67 @@
-# Drafted from exchange_calendars by marketbell_data.seed; check against sources.calendar
-# and set verified for each year once checked.
+# SGX closes on Singapore's gazetted public holidays. A holiday on a Sunday is observed on
+# the Monday; one on a Saturday is not moved. On the eves of Chinese New Year, Christmas
+# and New Year, when they fall on a trading day, SGX trades a half day: 09:00-12:00, with
+# the closing routine to 12:16 and no afternoon. exchange_calendars does not know those
+# half days; see LIBRARY_WRONG in tests/test_cross_check.py.
 id: XSES
 name: Singapore Exchange
 short: SGX
 timezone: Asia/Singapore
 calendar: XSES
-covered_through: 2026-12-31
+covered_through: 2027-12-31
 trading_days: [mon, tue, wed, thu, fri]
 sessions:
   - [regular, "09:00", "17:00"]
 holidays:
-  2026-01-01: "Exchange holiday"
-  2026-02-17: "Exchange holiday"
-  2026-02-18: "Exchange holiday"
-  2026-04-03: "Exchange holiday"
-  2026-05-01: "Exchange holiday"
-  2026-05-27: "Exchange holiday"
-  2026-06-01: "Exchange holiday"
-  2026-08-10: "Exchange holiday"
-  2026-11-09: "Exchange holiday"
-  2026-12-25: "Exchange holiday"
+  2026-01-01: "New Year's Day"
+  2026-02-17: "Chinese New Year"
+  2026-02-18: "Chinese New Year"
+  2026-04-03: "Good Friday"
+  2026-05-01: "Labour Day"
+  2026-05-27: "Hari Raya Haji"
+  2026-06-01: "Vesak Day (observed)"
+  2026-08-10: "National Day (observed)"
+  2026-11-09: "Deepavali (observed)"
+  2026-12-25: "Christmas Day"
+  # 2027, from MOM's list of 18 June 2026. 6 Feb, 1 May and 25 Dec fall on a Saturday.
+  2027-01-01: "New Year's Day"
+  2027-02-08: "Chinese New Year (observed)"
+  2027-03-10: "Hari Raya Puasa"
+  2027-03-26: "Good Friday"
+  2027-05-17: "Hari Raya Haji"
+  2027-05-20: "Vesak Day"
+  2027-08-09: "National Day"
+  2027-10-28: "Deepavali"
 special_days:
+  2026-02-16:
+    name: "Eve of Chinese New Year (half day)"
+    sessions:
+      - [regular, "09:00", "12:00"]
+  2026-12-24:
+    name: "Christmas Eve (half day)"
+    sessions:
+      - [regular, "09:00", "12:00"]
+  2026-12-31:
+    name: "New Year's Eve (half day)"
+    sessions:
+      - [regular, "09:00", "12:00"]
+  # 2027 half days follow the rule above; SGX has not yet published them.
+  2027-02-05:
+    name: "Eve of Chinese New Year (half day)"
+    sessions:
+      - [regular, "09:00", "12:00"]
+  2027-12-24:
+    name: "Christmas Eve (half day)"
+    sessions:
+      - [regular, "09:00", "12:00"]
+  2027-12-31:
+    name: "New Year's Eve (half day)"
+    sessions:
+      - [regular, "09:00", "12:00"]
 sources:
   calendar: https://www.sgx.com/securities/trading
+  public_holidays_2027: https://mom.gov.sg/newsroom/press-releases/2026/0618-public-holidays-for-2027
+  half_days: https://www.syfe.com/magazine/sgx-trading-hours/
 verified:
   2026: false
+  2027: false

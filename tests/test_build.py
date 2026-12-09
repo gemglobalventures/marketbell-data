@@ -84,10 +84,18 @@ def test_hong_kong_half_day_has_no_afternoon():
 
 
 def test_output_stops_at_covered_through():
-    ex = load(EXCHANGES / "XSES.yaml")
-    out = build_exchange(ex, dt.date(2026, 12, 28), dt.date(2027, 1, 10))
+    ex = load(EXCHANGES / "XNYS.yaml")
+    out = build_exchange(ex, dt.date(2027, 12, 28), dt.date(2028, 1, 10))
     assert max(b for _, b, _ in out["intervals"]) <= out["valid_until"]
-    assert dt.datetime.fromtimestamp(out["valid_until"], UTC).date() <= dt.date(2027, 1, 1)
+    assert dt.datetime.fromtimestamp(out["valid_until"], UTC).date() <= dt.date(2028, 1, 1)
+
+
+def test_sgx_half_days_and_2027_holidays():
+    assert day("XSES", "2026-12-24") == [[utc("2026-12-24T01:00"), utc("2026-12-24T04:00"), "regular"]]
+    assert day("XSES", "2027-02-05") == [[utc("2027-02-05T01:00"), utc("2027-02-05T04:00"), "regular"]]
+    for closed in ["2027-02-08", "2027-03-10", "2027-05-20", "2027-10-28"]:
+        assert day("XSES", closed) == [], closed
+    assert regular("XSES", "2027-02-09") == [(utc("2027-02-09T01:00"), utc("2027-02-09T09:00"))]
 
 
 def test_bad_file_is_refused(tmp_path):
