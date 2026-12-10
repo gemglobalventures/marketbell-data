@@ -33,7 +33,8 @@ def build_exchange(ex: Exchange, start: dt.date, end: dt.date) -> dict:
     day = start
     while day <= last:
         for s in ex.sessions_on(day):
-            intervals.append([_epoch(day, s.start, ex), _epoch(day, s.end, ex), s.kind])
+            start_day = day - dt.timedelta(days=1) if s.starts_previous_day else day
+            intervals.append([_epoch(start_day, s.start, ex), _epoch(day, s.end, ex), s.kind])
         if day in ex.holidays:
             events.append({"date": day.isoformat(), "kind": "holiday", "name": ex.holidays[day]})
         elif day in ex.special_days:

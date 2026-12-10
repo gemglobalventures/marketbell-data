@@ -33,7 +33,8 @@ calendar: XNYS                    # exchange_calendars code, for the cross-check
 covered_through: 2027-12-31       # last day whose holidays are known
 trading_days: [mon, tue, wed, thu, fri]
 sessions:                         # a normal day: [kind, start, end]
-  - [pre, "04:00", "09:30"]       # kind: pre, regular, break or post
+  - [overnight, "21:00", "04:00", previous_day]  # starts the evening before
+  - [pre, "04:00", "09:30"]       # kind: overnight, pre, regular, break or post
   - [regular, "09:30", "16:00"]
   - [post, "16:00", "20:00"]
 holidays:                         # shut all day

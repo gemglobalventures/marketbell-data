@@ -14,7 +14,10 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-KINDS = ("pre", "regular", "break", "post")
+KINDS = ("overnight", "pre", "regular", "break", "post")
+# A session marked so starts on the evening before the trading day it belongs to, as an
+# overnight session does: Monday's 21:00-04:00 session starts on Sunday at 21:00.
+PREVIOUS_DAY = "previous_day"
 WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 
 
@@ -23,6 +26,17 @@ class Session:
     kind: str
     start: dt.time
     end: dt.time
+    starts_previous_day: bool = False
+
+    @property
+    def start_minute(self) -> int:
+        """Minutes from the trading day's midnight; negative if it starts the day before."""
+        m = self.start.hour * 60 + self.start.minute
+        return m - 1440 if self.starts_previous_day else m
+
+    @property
+    def end_minute(self) -> int:
+        return self.end.hour * 60 + self.end.minute
 
 
 @dataclass(frozen=True)
@@ -75,17 +89,19 @@ def _time(value: str, where: str) -> dt.time:
 def _sessions(raw, where: str) -> tuple[Session, ...]:
     out = []
     for i, item in enumerate(raw or []):
-        if not (isinstance(item, list) and len(item) == 3):
-            raise ExchangeError(f"{where}[{i}]: expected [kind, start, end]")
-        kind, start, end = item
+        if not (isinstance(item, list) and len(item) in (3, 4)):
+            raise ExchangeError(f"{where}[{i}]: expected [kind, start, end] or [kind, start, end, {PREVIOUS_DAY}]")
+        kind, start, end, *flag = item
         if kind not in KINDS:
             raise ExchangeError(f"{where}[{i}]: kind {kind!r} is not one of {KINDS}")
-        s = Session(kind, _time(start, where), _time(end, where))
-        if s.start >= s.end:
+        if flag and flag != [PREVIOUS_DAY]:
+            raise ExchangeError(f"{where}[{i}]: the fourth item can only be {PREVIOUS_DAY}")
+        s = Session(kind, _time(start, where), _time(end, where), starts_previous_day=bool(flag))
+        if s.start_minute >= s.end_minute:
             raise ExchangeError(f"{where}[{i}]: starts at or after it ends")
         out.append(s)
     for a, b in zip(out, out[1:]):
-        if b.start < a.end:
+        if b.start_minute < a.end_minute:
             raise ExchangeError(f"{where}: {a.kind} and {b.kind} overlap or are out of order")
     if out and not any(s.kind == "regular" for s in out):
         raise ExchangeError(f"{where}: a trading day needs at least one regular session")

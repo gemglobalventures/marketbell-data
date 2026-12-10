@@ -64,6 +64,7 @@ def test_tokyo_has_a_lunch_break_and_closes_at_1530():
 
 def test_nyse_early_close_shortens_regular_and_post():
     assert day("XNYS", "2026-11-27") == [
+        [utc("2026-11-27T02:00"), utc("2026-11-27T09:00"), "overnight"],
         [utc("2026-11-27T09:00"), utc("2026-11-27T14:30"), "pre"],
         [utc("2026-11-27T14:30"), utc("2026-11-27T18:00"), "regular"],
         [utc("2026-11-27T18:00"), utc("2026-11-27T22:00"), "post"],
@@ -96,6 +97,41 @@ def test_sgx_half_days_and_2027_holidays():
     for closed in ["2027-02-08", "2027-03-10", "2027-05-20", "2027-10-28"]:
         assert day("XSES", closed) == [], closed
     assert regular("XSES", "2027-02-09") == [(utc("2027-02-09T01:00"), utc("2027-02-09T09:00"))]
+
+
+def test_nyse_overnight_starts_the_evening_before():
+    # Monday 14 Dec 2026's overnight session runs from Sunday 21:00 to Monday 04:00 New York.
+    assert day("XNYS", "2026-12-14")[0] == [utc("2026-12-14T02:00"), utc("2026-12-14T09:00"), "overnight"]
+
+
+def test_nyse_has_an_hours_pause_and_no_friday_night():
+    ex = load(EXCHANGES / "XNYS.yaml")
+    ivs = build_exchange(ex, dt.date(2026, 12, 10), dt.date(2026, 12, 14))["intervals"]
+    starts = {a for a, _, _ in ivs}
+    ends = {b for _, b, _ in ivs}
+    # Thursday: after-hours end 20:00, overnight for Friday starts 21:00.
+    assert utc("2026-12-11T01:00") in ends and utc("2026-12-11T02:00") in starts
+    # Nothing between Friday 20:00 and Sunday 21:00.
+    assert not [iv for iv in ivs if utc("2026-12-12T01:00") < iv[1] and iv[0] < utc("2026-12-14T02:00")]
+
+
+def test_no_overnight_into_a_holiday():
+    ex = load(EXCHANGES / "XNYS.yaml")
+    ivs = build_exchange(ex, dt.date(2026, 12, 24), dt.date(2026, 12, 28))["intervals"]
+    # Christmas Eve closes early; nothing again until Sunday 27th at 21:00, for Monday.
+    after_eve = [iv for iv in ivs if iv[0] >= utc("2026-12-24T22:00")]
+    assert after_eve[0] == [utc("2026-12-28T02:00"), utc("2026-12-28T09:00"), "overnight"]
+
+
+def test_session_from_the_previous_day_is_refused_if_it_overlaps(tmp_path):
+    p = tmp_path / "XBAD.yaml"
+    p.write_text(
+        "id: XBAD\nname: Bad\nshort: BAD\ntimezone: UTC\ncovered_through: 2026-12-31\n"
+        "trading_days: [mon]\nsessions:\n  - [regular, '09:00', '10:00']\n"
+        "  - [overnight, '21:00', '04:00', previous_day]\n"
+    )
+    with pytest.raises(ExchangeError, match="overlap or are out of order"):
+        load(p)
 
 
 def test_bad_file_is_refused(tmp_path):

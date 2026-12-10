@@ -7,8 +7,14 @@ timezone: America/New_York
 calendar: XNYS
 covered_through: 2027-12-31
 trading_days: [mon, tue, wed, thu, fri]
-# Pre- and post-market are the extended hours of NYSE Arca and Nasdaq.
+# Pre- and post-market are the extended hours of NYSE Arca and Nasdaq. Since 6 December
+# 2026 both also trade overnight, 21:00-04:00, after an hour's pause from 20:00 (23x5):
+# NYSE Arca calls its sessions Overnight, Early, Core and Late; Nasdaq calls 04:00-20:00
+# its Day session and 21:00-04:00 its Night session. The overnight session belongs to the
+# trading day it leads into, so Monday's starts on Sunday evening, and there is none on
+# the evening before a holiday.
 sessions:
+  - [overnight, "21:00", "04:00", previous_day]
   - [pre, "04:00", "09:30"]
   - [regular, "09:30", "16:00"]
   - [post, "16:00", "20:00"]
@@ -37,23 +43,28 @@ special_days:
   2026-11-27:
     name: "Day after Thanksgiving (early close)"
     sessions:
+      - [overnight, "21:00", "04:00", previous_day]
       - [pre, "04:00", "09:30"]
       - [regular, "09:30", "13:00"]
       - [post, "13:00", "17:00"]
   2026-12-24:
     name: "Christmas Eve (early close)"
     sessions:
+      - [overnight, "21:00", "04:00", previous_day]
       - [pre, "04:00", "09:30"]
       - [regular, "09:30", "13:00"]
       - [post, "13:00", "17:00"]
   2027-11-26:
     name: "Day after Thanksgiving (early close)"
     sessions:
+      - [overnight, "21:00", "04:00", previous_day]
       - [pre, "04:00", "09:30"]
       - [regular, "09:30", "13:00"]
       - [post, "13:00", "17:00"]
 sources:
   calendar: https://www.nyse.com/markets/hours-calendars
+  overnight: https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/rule-interpretations/2026/Extended_Hours_Trading_(Arca_Equities)_(11.10.2026).pdf
+  nasdaq_23x5: https://www.nasdaq.com/23-5-trading
 verified:
   2026: false
   2027: false
