@@ -86,10 +86,18 @@ A new exchange starts as a draft from the library, which then needs checking by 
 Any time not inside an interval is closed. A change that would break an app already
 installed needs a new `schema` number.
 
+## Events
+
+`events/us.yaml` holds US economic releases (CPI, jobs, PCE, GDP) and Fed decisions, read
+from the agencies' own schedules, and is published as `events.json`: each with an `id`
+named for the period it reports on, a `kind`, and `at`, a Unix time. `status` is
+`scheduled`, `tentative` or `moved`. To move a release the same day, change its entry as
+the top of the file shows and push; it is live within minutes.
+
 ## Signature
 
-Beside `sessions.json` the site publishes `sessions.json.sig`: the base64 Ed25519
-signature of the file's exact bytes, made in the publish workflow with a key held as a
+Beside `sessions.json` and `events.json` the site publishes `sessions.json.sig` and
+`events.json.sig`: the base64 Ed25519 signature of each file's exact bytes, made in the publish workflow with a key held as a
 secret of the `signing` environment (usable from `main` only). The app takes new data only
 if the signature checks against one of the public keys it carries, currently:
 

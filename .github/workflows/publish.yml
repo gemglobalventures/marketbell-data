@@ -28,7 +28,7 @@ jobs:
       - run: pip install -e '.[dev]'
       - run: pytest -q
       - run: python -m marketbell_data --out site/sessions.json
-      - run: python -m marketbell_data.sign site/sessions.json
+      - run: python -m marketbell_data.sign site/sessions.json && python -m marketbell_data.sign site/events.json
         env:
           MB_SIGNING_KEY: ${{ secrets.MB_SIGNING_KEY }}
       - run: cp pages/* site/

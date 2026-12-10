@@ -1,0 +1,99 @@
+# US economic releases and Fed decisions. Times are New York's; the build turns them into
+# UTC. Each date is keyed by the period it reports on, so that a release that moves keeps
+# its identity. To move one the same day, give its new date and time:
+#   2026-12: {date: 2027-01-14, time: "08:30", status: moved}
+# and push: the app looks every hour. Take out one that is cancelled.
+# All dates read from the agencies' own pages on 10 Dec 2026.
+region: US
+timezone: America/New_York
+covered_through: 2027-12-31
+releases:
+  fomc:
+    name: Fed interest rate decision
+    short: FOMC
+    time: "14:00"  # the statement; the press conference follows at 14:30
+    status: tentative  # each is confirmed at the meeting before
+    source: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+    dates:  # the second day, keyed by the month of the meeting
+      2027-01: 2027-01-27
+      2027-03: 2027-03-17
+      2027-04: 2027-04-28
+      2027-06: 2027-06-09
+      2027-07: 2027-07-28
+      2027-09: 2027-09-15
+      2027-10: 2027-10-27
+      2027-11: 2027-11-17
+  cpi:
+    name: Consumer Price Index
+    short: CPI
+    time: "08:30"
+    source: https://www.bls.gov/schedule/news_release/cpi.htm
+    dates:
+      2026-12: 2027-01-13
+      2027-01: 2027-02-11
+      2027-02: 2027-03-10
+      2027-03: 2027-04-13
+      2027-04: 2027-05-12
+      2027-05: 2027-06-10
+      2027-06: 2027-07-14
+      2027-07: 2027-08-11
+      2027-08: 2027-09-14
+      2027-09: 2027-10-14
+      2027-10: 2027-11-10
+      2027-11: 2027-12-10
+  nfp:
+    name: Jobs report (nonfarm payrolls)
+    short: NFP
+    time: "08:30"
+    source: https://www.bls.gov/schedule/news_release/empsit.htm
+    dates:
+      2026-12: 2027-01-08
+      2027-01: 2027-02-05
+      2027-02: 2027-03-05
+      2027-03: 2027-04-02
+      2027-04: 2027-05-07
+      2027-05: 2027-06-04
+      2027-06: 2027-07-02
+      2027-07: 2027-08-06
+      2027-08: 2027-09-03
+      2027-09: 2027-10-08
+      2027-10: 2027-11-05
+      2027-11: 2027-12-03
+  pce:
+    name: Personal income and outlays (PCE inflation)
+    short: PCE
+    time: "08:30"
+    source: https://www.bea.gov/news/schedule/next-year
+    dates:
+      2026-11: 2026-12-23
+      2026-12: 2027-01-28
+      2027-01: 2027-02-25
+      2027-02: 2027-03-31
+      2027-03: 2027-04-29
+      2027-04: 2027-05-27
+      2027-05: 2027-06-25
+      2027-06: 2027-07-29
+      2027-07: 2027-08-25
+      2027-08: 2027-09-30
+      2027-09: 2027-10-28
+      2027-10: 2027-11-24
+      2027-11: 2027-12-22
+  gdp:
+    name: Gross domestic product
+    short: GDP
+    time: "08:30"
+    source: https://www.bea.gov/news/schedule/next-year
+    dates:
+      2026-q3-third: 2026-12-23
+      2026-q4-advance: 2027-01-28
+      2026-q4-second: 2027-02-25
+      2026-q4-third: 2027-03-31
+      2027-q1-advance: 2027-04-29
+      2027-q1-second: 2027-05-27
+      2027-q1-third: 2027-06-25
+      2027-q2-advance: 2027-07-29
+      2027-q2-second: 2027-08-25
+      2027-q2-third: 2027-09-30
+      2027-q3-advance: 2027-10-28
+      2027-q3-second: 2027-11-24
+      2027-q3-third: 2027-12-22
