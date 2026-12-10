@@ -26,6 +26,7 @@ jobs:
       - run: pip install -e '.[dev]'
       - run: pytest -q
       - run: python -m marketbell_data --out site/sessions.json
+      - run: cp pages/* site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
