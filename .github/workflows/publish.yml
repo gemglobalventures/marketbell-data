@@ -1,5 +1,5 @@
-# Builds sessions.json and publishes it with GitHub Pages, at
-# https://<owner>.github.io/marketbell-data/sessions.json
+# Builds sessions.json and events.json and publishes them, signed, with GitHub Pages, at
+# https://<owner>.github.io/marketbell-data/
 # Runs on every push to main, and weekly so the rolling 18-month window moves on.
 name: publish
 on:

@@ -21,7 +21,7 @@ releases:
       2027-06: 2027-06-09
       2027-07: 2027-07-28
       2027-09: 2027-09-15
-      2027-10: 2027-10-27
+      # 26-27 October is a "Monetary Policy Strategy Meeting": no rate decision is expected.
       2027-11: 2027-11-17
   cpi:
     name: Consumer Price Index

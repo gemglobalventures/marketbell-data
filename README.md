@@ -92,7 +92,8 @@ installed needs a new `schema` number.
 from the agencies' own schedules, and is published as `events.json`: each with an `id`
 named for the period it reports on, a `kind`, and `at`, a Unix time. `status` is
 `scheduled`, `tentative` or `moved`. To move a release the same day, change its entry as
-the top of the file shows and push; it is live within minutes.
+the top of the file shows and push; it is live within minutes. A weekly check fails when next
+year's dates are due.
 
 ## Signature
 

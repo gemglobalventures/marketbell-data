@@ -48,6 +48,15 @@ def _period(key: str, kind: str, where: str) -> str:
     raise EventError(f"{where}: {key!r} is not a period like 2026-12 or 2026-q4-advance")
 
 
+def _earliest(key: str, kind: str) -> dt.date:
+    """The first day an event for this period could be: a release follows the period."""
+    year, rest = int(key[:4]), key[5:]
+    month = int(rest[1]) * 3 if rest.startswith("q") else int(rest)
+    if kind == "fomc":
+        return dt.date(year, month, 1)
+    return dt.date(year + month // 12, month % 12 + 1, 1)
+
+
 def load_events(path: Path) -> tuple[list[dict], int]:
     """The file's events, and the moment its coverage ends."""
     raw = yaml.load(path.read_text(), _StrictLoader)
@@ -66,6 +75,9 @@ def load_events(path: Path) -> tuple[list[dict], int]:
                     raise EventError(f"{where}: {day!r} is not a date like 2027-01-13")
                 if day.weekday() > 4 or day > through:
                     raise EventError(f"{where}: {day} is a weekend or after covered_through")
+                period = _period(str(key), kind, where)
+                if day < _earliest(str(key), kind):
+                    raise EventError(f"{where}: {day} is before the period it reports on is over")
                 status = entry.get("status", r.get("status", "scheduled"))
                 if status not in STATUSES:
                     raise EventError(f"{where}: status {status!r} is not one of {STATUSES}")
@@ -79,7 +91,7 @@ def load_events(path: Path) -> tuple[list[dict], int]:
                     "region": region,
                     "short": r["short"],
                     "name": r["name"],
-                    "period": _period(str(key), kind, where),
+                    "period": period,
                     "at": int(dt.datetime.combine(day, at, tzinfo=tz).timestamp()),
                     "status": status,
                 })
@@ -104,3 +116,21 @@ def build_events(directory: Path, today: dt.date) -> dict:
         "valid_until": max(end for _, end in loaded),
         "events": [e for e in events if e["at"] >= first],
     }
+
+
+def running_out(directory: Path, today: dt.date, days: int = 45) -> list[str]:
+    """The kinds with no date `days` days from now or later: time to add next year's."""
+    limit = dt.datetime.combine(today + dt.timedelta(days=days), dt.time(0), dt.timezone.utc).timestamp()
+    last: dict[str, int] = {}
+    for p in directory.glob("*.yaml"):
+        for e in load_events(p)[0]:
+            last[e["kind"]] = max(last.get(e["kind"], 0), e["at"])
+    return sorted(k for k in KINDS if last.get(k, 0) < limit)
+
+
+if __name__ == "__main__":
+    # The weekly check: fails, so that GitHub writes to the owner, when dates run short.
+    short = running_out(Path(__file__).resolve().parent.parent / "events", dt.date.today())
+    if short:
+        raise SystemExit(f"events/ needs more dates for: {', '.join(short)}")
+    print("Every kind has dates more than 45 days ahead")
