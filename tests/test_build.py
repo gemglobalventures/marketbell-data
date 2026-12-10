@@ -96,7 +96,12 @@ def test_sgx_half_days_and_2027_holidays():
     assert day("XSES", "2027-02-05") == [[utc("2027-02-05T01:00"), utc("2027-02-05T04:00"), "regular"]]
     for closed in ["2027-02-08", "2027-03-10", "2027-05-20", "2027-10-28"]:
         assert day("XSES", closed) == [], closed
-    assert regular("XSES", "2027-02-09") == [(utc("2027-02-09T01:00"), utc("2027-02-09T09:00"))]
+    # A full day breaks for lunch, 12:00-13:00; a half day has only the morning.
+    assert day("XSES", "2027-02-09") == [
+        [utc("2027-02-09T01:00"), utc("2027-02-09T04:00"), "regular"],
+        [utc("2027-02-09T04:00"), utc("2027-02-09T05:00"), "break"],
+        [utc("2027-02-09T05:00"), utc("2027-02-09T09:00"), "regular"],
+    ]
 
 
 def test_nyse_overnight_starts_the_evening_before():
@@ -142,3 +147,11 @@ def test_bad_file_is_refused(tmp_path):
     )
     with pytest.raises(ExchangeError, match="starts at or after"):
         load(p)
+
+
+def test_nyse_after_hours_end_early_before_christmas_2027():
+    d = day("XNYS", "2027-12-23")
+    assert d[-2] == [utc("2027-12-23T14:30"), utc("2027-12-23T21:00"), "regular"]
+    assert d[-1] == [utc("2027-12-23T21:00"), utc("2027-12-23T22:00"), "post"]
+    # Christmas observed on Friday 24th: nothing until Sunday evening.
+    assert day("XNYS", "2027-12-24") == []

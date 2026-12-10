@@ -29,12 +29,21 @@ LIBRARY_WRONG: dict[tuple[str, str], str] = {
 }
 
 
+# Exchanges whose lunch break the library leaves out on every day: our day is compared
+# with the break filled in.
+LIBRARY_HAS_NO_BREAK = {
+    "XSES": "SGX breaks 12:00-13:00 (Regulatory Notice 8.2.1); the library trades straight through",
+}
+
+
 def ours(ex, start, end) -> dict[dt.date, list[tuple[int, int, str]]]:
     by_day: dict[dt.date, list] = {}
     for a, b, kind in build_exchange(ex, start, end)["intervals"]:
         if kind in ("regular", "break"):
             d = dt.datetime.fromtimestamp(a, ex.tz).date()
             by_day.setdefault(d, []).append((a, b, kind))
+    if ex.id in LIBRARY_HAS_NO_BREAK:
+        by_day = {d: [(ivs[0][0], ivs[-1][1], "regular")] for d, ivs in by_day.items()}
     return by_day
 
 

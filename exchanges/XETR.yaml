@@ -33,6 +33,9 @@ special_days:
       - [regular, "09:00", "14:00"]
 sources:
   calendar: https://www.xetra.com/xetra-en/newsroom/trading-calendar
+# Checked 10 Dec 2026 against Deutsche Börse's 2026 and 2027 trading calendars and the
+# 2026 final-session notice. 2027 stays unverified until the circular for 30 Dec 2027,
+# whose hours "may differ": 14:00 is assumed from 2026.
 verified:
-  2026: false
+  2026: true
   2027: false

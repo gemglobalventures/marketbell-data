@@ -51,6 +51,7 @@ holidays:
 special_days:
 sources:
   calendar: https://www.jpx.co.jp/english/corporate/about-jpx/calendar/
+# Checked 10 Dec 2026 against JPX's market calendar (updated 6 Feb 2026) and trading hours.
 verified:
-  2026: false
-  2027: false
+  2026: true
+  2027: true

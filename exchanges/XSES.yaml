@@ -2,7 +2,8 @@
 # the Monday; one on a Saturday is not moved. On the eves of Chinese New Year, Christmas
 # and New Year, when they fall on a trading day, SGX trades a half day: 09:00-12:00, with
 # the closing routine to 12:16 and no afternoon. exchange_calendars does not know those
-# half days; see LIBRARY_WRONG in tests/test_cross_check.py.
+# half days, nor the mid-day break from 12:00 to 13:00 on full days (SGX Regulatory
+# Notice 8.2.1); see LIBRARY_WRONG in tests/test_cross_check.py.
 id: XSES
 name: Singapore Exchange
 short: SGX
@@ -11,7 +12,9 @@ calendar: XSES
 covered_through: 2027-12-31
 trading_days: [mon, tue, wed, thu, fri]
 sessions:
-  - [regular, "09:00", "17:00"]
+  - [regular, "09:00", "12:00"]
+  - [break, "12:00", "13:00"]
+  - [regular, "13:00", "17:00"]
 holidays:
   2026-01-01: "New Year's Day"
   2026-02-17: "Chinese New Year"
@@ -62,6 +65,8 @@ sources:
   calendar: https://www.sgx.com/securities/trading
   public_holidays_2027: https://mom.gov.sg/newsroom/press-releases/2026/0618-public-holidays-for-2027
   half_days: https://www.syfe.com/magazine/sgx-trading-hours/
+# Checked 10 Dec 2026 against SGX's trading page (half days 2026 and 2027, mid-day break),
+# the SGX Rulebook and MOM's public holidays for 2026 and 2027.
 verified:
-  2026: false
-  2027: false
+  2026: true
+  2027: true

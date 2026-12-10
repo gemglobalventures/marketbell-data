@@ -66,6 +66,8 @@ special_days:
       - [regular, "09:30", "12:00"]
 sources:
   calendar: https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market
+# Checked 10 Dec 2026 against HKEX circulars CT/075/25 (2026) and CT/077/26 (2027). Since
+# 2024 HKEX trades through typhoon signal 8 and black rainstorms.
 verified:
-  2026: false
-  2027: false
+  2026: true
+  2027: true

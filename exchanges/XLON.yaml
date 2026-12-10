@@ -45,6 +45,9 @@ special_days:
       - [regular, "08:00", "12:30"]
 sources:
   calendar: https://www.londonstockexchange.com/equities-trading/business-days
+# Checked 10 Dec 2026 against LSE's business days page and trading-cycle parameters. The
+# 2026 holidays before 24 Dec have dropped off LSE's page; they are England & Wales bank
+# holidays, which LSE says it follows. Mon 3 Jan 2028 is also a non-trading day.
 verified:
-  2026: false
-  2027: false
+  2026: true
+  2027: true

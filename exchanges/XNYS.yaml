@@ -61,10 +61,25 @@ special_days:
       - [pre, "04:00", "09:30"]
       - [regular, "09:30", "13:00"]
       - [post, "13:00", "17:00"]
+  # A full regular session, but NYSE Arca's late session ends at 17:00 before the
+  # Christmas holiday (NYSE hours page, note 8). Nasdaq has not yet said.
+  2027-12-23:
+    name: "Before Christmas (after-hours end early)"
+    sessions:
+      - [overnight, "21:00", "04:00", previous_day]
+      - [pre, "04:00", "09:30"]
+      - [regular, "09:30", "16:00"]
+      - [post, "16:00", "17:00"]
 sources:
   calendar: https://www.nyse.com/markets/hours-calendars
   overnight: https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/rule-interpretations/2026/Extended_Hours_Trading_(Arca_Equities)_(11.10.2026).pdf
   nasdaq_23x5: https://www.nasdaq.com/23-5-trading
+# Checked 10 Dec 2026 against NYSE's hours and calendars page, Nasdaq's holiday page and
+# Trader Alerts 2026-69 and 2026-72, NYSE Arca RM-26-08 and Rule 7.34-E, and the SEC order
+# approving SR-NASDAQ-2025-109. Overnight trading began Sunday 6 Dec 2026; it does not run
+# the evening before a holiday, and resumes at 21:00 on the evening of a Monday-Thursday
+# holiday or on Sunday after a Friday one. Times are NYSE Arca's: Nasdaq's night session
+# ends at 03:55, not 04:00. 2027 is checked against NYSE only; Nasdaq has no 2027 notice yet.
 verified:
-  2026: false
-  2027: false
+  2026: true
+  2027: true
