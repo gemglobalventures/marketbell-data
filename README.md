@@ -85,3 +85,15 @@ A new exchange starts as a draft from the library, which then needs checking by 
 
 Any time not inside an interval is closed. A change that would break an app already
 installed needs a new `schema` number.
+
+## Signature
+
+Beside `sessions.json` the site publishes `sessions.json.sig`: the base64 Ed25519
+signature of the file's exact bytes, made in the publish workflow with a key held as a
+secret of the `signing` environment (usable from `main` only). The app takes new data only
+if the signature checks against one of the public keys it carries, currently:
+
+    EW7+Jv+lRGY456jum+8gBZSi6lBqS3K9NM48nXTvDsM=
+
+`python -m marketbell_data.sign --new-key` makes a new pair, for replacing the key: ship an
+app that trusts the new public key first, then change the secret.
