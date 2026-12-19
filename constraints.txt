@@ -1,0 +1,20 @@
+# The versions the workflows install, so that a new release cannot stop publishing. The weekly
+# dates workflow tests against the newest ones. To move up: install them, run pytest, and
+# copy the versions from: pip freeze --exclude-editable
+cffi==2.1.1
+cryptography==51.0.1
+exchange_calendars==4.13.4
+iniconfig==2.3.1
+korean_lunar_calendar==0.4.0
+numpy==2.4.6
+packaging==26.4
+pandas==3.1.2
+pluggy==1.7.0
+pycparser==3.12
+Pygments==2.21.0
+pyluach==2.3.0
+pytest==9.2.0
+python-dateutil==4.0.0
+PyYAML==6.0.4
+toolz==1.2.0
+tzdata==2026.6

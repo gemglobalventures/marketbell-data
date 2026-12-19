@@ -15,9 +15,12 @@ issue or a pull request with a link to the exchange's own calendar.
   difference fails the build until one side is fixed.
 - On every push to `main`, and once a week, GitHub Actions publishes the file with
   GitHub Pages.
+- Once a week the `dates` workflow fails, which emails the owner, when events or exchange
+  days are about to run out, or when the tests fail with the newest libraries. Publishing
+  uses the versions in `constraints.txt`, so a new release cannot stop a correction.
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
+python3 -m venv .venv && .venv/bin/pip install -c constraints.txt -e '.[dev]'
 .venv/bin/pytest -q
 .venv/bin/python -m marketbell_data
 ```

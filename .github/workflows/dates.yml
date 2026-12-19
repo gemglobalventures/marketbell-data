@@ -1,5 +1,9 @@
-# Once a week, fails when a kind of event has no dates more than 45 days ahead, so that
-# GitHub emails the owner. Apart from publishing: short dates must not stop a correction.
+# Once a week, fails so that GitHub emails the owner when:
+# - events: a kind of event has no dates more than 45 days ahead
+# - exchanges: an exchange's days end in under 90 days
+# - newest-libraries: the tests fail with the newest libraries, which publishing does not
+#   use (constraints.txt): often a date the library has changed, worth checking by hand
+# Apart from publishing: none of these may stop a correction.
 name: dates
 on:
   schedule:
@@ -8,12 +12,30 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
+  events:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
-      - run: pip install -e .
+      - run: pip install -c constraints.txt -e .
       - run: python -m marketbell_data.events
+  exchanges:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - run: pip install -c constraints.txt -e .
+      - run: python -m marketbell_data.coverage
+  newest-libraries:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - run: pip install -e '.[dev]'
+      - run: pytest -q

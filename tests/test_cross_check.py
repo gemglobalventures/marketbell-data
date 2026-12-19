@@ -26,6 +26,10 @@ LIBRARY_WRONG: dict[tuple[str, str], str] = {
     ("XSES", "2026-02-16"): _SGX_HALF_DAY,
     ("XSES", "2026-12-24"): _SGX_HALF_DAY,
     ("XSES", "2026-12-31"): _SGX_HALF_DAY,
+    # The library has no 2027 for SGX yet; listed so that the release that adds it passes.
+    ("XSES", "2027-02-05"): _SGX_HALF_DAY,
+    ("XSES", "2027-12-24"): _SGX_HALF_DAY,
+    ("XSES", "2027-12-31"): _SGX_HALF_DAY,
 }
 
 
